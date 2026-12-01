@@ -14,8 +14,11 @@ public class HeadServo : MonoBehaviour
 
     public float[] angles;
 
-    void Start()
+
+
+    void Awake()
     {
+
         Transform HeadBase = GameObject.Find($"HeadBase").transform;
         for (int i = 1; i <= 6; i++)
         {
@@ -31,18 +34,25 @@ public class HeadServo : MonoBehaviour
         }
 
         Transform vrHead = GameObject.Find("Main Camera").transform;
-        Transform headBase = GameObject.Find("HeadBase").transform;
-
-
+        Transform head = GameObject.Find("Head").transform;
         // vrHeadの設定
-        // Vector3 originalScale = headBase.lossyScale;
-        // headBase.SetParent(vrHead, false);
+        Vector3 originalScale = head.lossyScale;
+        head.SetParent(vrHead, true);
         // Vector3 parentScale = vrHead.lossyScale;
-        // headBase.localScale = new Vector3(
+        // head.localScale = new Vector3(
         //     originalScale.x / parentScale.x,
         //     originalScale.y / parentScale.y,
         //     originalScale.z / parentScale.z
         // );
+
+    }
+
+    void Start()
+    {
+
+
+
+
 
 
     }

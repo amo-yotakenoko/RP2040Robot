@@ -21,4 +21,5 @@ python -m mpremote run main.py
 
 
 python -m mpremote fs cp servo.py  :servo.py
+python -m mpremote fs cp main.py  :main.py
 python -m mpremote run armtest.py 

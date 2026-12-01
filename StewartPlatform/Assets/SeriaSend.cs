@@ -87,8 +87,8 @@ public class SeriaSend : MonoBehaviour
             if (faceMessage != lastFaceMessage)
             {
                 lastFaceMessage = faceMessage;
-                // print($"送信: FACE,{faceMessage}");
-                // SendData($"FACE,{faceMessage}");
+                print($"送信: FACE,{faceMessage}");
+                SendData($"FACE,{faceMessage}");
                 // yield return new WaitForSeconds(1f);
 
             }
