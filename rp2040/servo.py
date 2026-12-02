@@ -78,7 +78,7 @@ class Servo:
         if abs(diff) < 0.05:
             now = target
         else:
-            delta = max(-0.5, min(0.5, diff * 0.02))
+            delta = max(-1, min(1, diff * 0.02))
             now += delta
 
         self.lock.acquire()
