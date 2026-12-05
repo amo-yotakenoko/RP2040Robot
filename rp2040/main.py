@@ -42,7 +42,7 @@ display.show()
 _thread.start_new_thread(servo_loop, (servos,))
 
 for i,servo in enumerate(servos):
-    time.sleep(0.1)  
+    time.sleep(0.2)  
     servo.set_servo_angle(90)
     display.fill(0)
     display.text(f"{'#'*(i+1)}{'_'*(len(servos)-1-i)}", 0, 0, 1)
