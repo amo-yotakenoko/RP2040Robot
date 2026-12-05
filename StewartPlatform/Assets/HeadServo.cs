@@ -83,7 +83,7 @@ public class HeadServo : MonoBehaviour
             Transform hone = pair.h;
             Transform upperhole = pair.u;
 
-            float offset = (index % 2 == 0) ? 180f : 0f;
+            float offset = (index % 2 == 0) ? 0f : 180f;
 
             float bestAngle = 0f;
             float bestDiff = float.MaxValue;
