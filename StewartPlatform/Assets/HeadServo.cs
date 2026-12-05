@@ -24,11 +24,13 @@ public class HeadServo : MonoBehaviour
         {
             // Transform servoTransform = GameObject.Find($"servo00{i}").transform;
             print($"servo{i:D3}");
-            Transform honeTransform = transform.Find($"servo{i:D3}/hone{i:D3}").transform;
+            Transform honeTransform = transform.Find($"servo{i:D3}").transform;
+            honeTransform = honeTransform.GetChild(1);
+
             // honeTransform.SetParent(servoTransform);
             hones.Add(honeTransform);
-
-            Transform uppreholeTransform = transform.Find($"Head/upperhole00{i}").transform;
+            print($"Head/upperhole00{(int)(i / 2)}");
+            Transform uppreholeTransform = transform.Find($"Head/upperhole00{(int)((i + 1) / 2)}").transform;
             // uppreholeTransform.SetParent(HeadBase);
             uppreholes.Add(uppreholeTransform);
         }
