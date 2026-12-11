@@ -6,6 +6,7 @@ public class EyeCamera : MonoBehaviour
     Transform vrHead;
     public Vector3 initialOffset;
     public Quaternion initialRotationOffset;
+    float hfovDeg = 36.5f;
 
 
     public float delay;
@@ -34,12 +35,14 @@ public class EyeCamera : MonoBehaviour
         vrHead = GameObject.Find("Main Camera").transform;
 
         // スケールを考慮せず、回転だけで相対位置を取得
-        initialOffset =
-            Quaternion.Inverse(vrHead.rotation) *
-            (transform.position - vrHead.position);
+        // initialOffset =
+        //     Quaternion.Inverse(vrHead.rotation) *
+        //     (transform.position - vrHead.position);
 
         initialRotationOffset =
             Quaternion.Inverse(vrHead.rotation) * transform.rotation;
+        // initialOffset = new Vector3(0, 0, 5);
+        // initialRotationOffset.x = 0;
     }
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -67,6 +70,9 @@ public class EyeCamera : MonoBehaviour
             transform.rotation =
                 target.rotation * initialRotationOffset;
         }
+
+        float widthScale = 2f * initialOffset.z * Mathf.Tan(hfovDeg * 0.5f * Mathf.Deg2Rad);
+        this.transform.localScale = new Vector3(widthScale, widthScale, widthScale) / 10f;
 
 
     }

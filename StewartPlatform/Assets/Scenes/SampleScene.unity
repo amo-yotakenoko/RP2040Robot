@@ -334,7 +334,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 504ef262a737edb409caf1184abfc4aa, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ArmTarget
-  rightController: {fileID: 1990712670}
 --- !u!1001 &211065644
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1097,8 +1096,8 @@ Transform:
   m_GameObject: {fileID: 688743444}
   serializedVersion: 2
   m_LocalRotation: {x: -0.50000024, y: -0.49999976, z: 0.49999988, w: 0.5000002}
-  m_LocalPosition: {x: -0.000000004989228, y: 0, z: 0}
-  m_LocalScale: {x: 0.012999998, y: 0.010000001, z: 0.0100000035}
+  m_LocalPosition: {x: -1.16, y: -0.92, z: 0.33}
+  m_LocalScale: {x: 1.2999997, y: 1, z: 1}
   m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 866224423}
@@ -1444,7 +1443,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0.015399999, y: 0.09829999, z: 0.20639999}
-  m_LocalScale: {x: 1.68, y: 1.68, z: 1.68}
+  m_LocalScale: {x: 0.01, y: 0.01, z: 0.01}
   m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 1498485422}
@@ -1465,7 +1464,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d027da166e10e6947974ee89eec7d0a6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EyeCamera
-  initialOffset: {x: 0, y: 0, z: 0}
+  initialOffset: {x: 0, y: 0, z: 5}
   initialRotationOffset: {x: 0, y: 0, z: 0, w: 0}
   delay: 0.35
 --- !u!1 &1047982175
@@ -1695,7 +1694,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0.50000024, y: -0.49999976, z: 0.49999988, w: 0.5000002}
   m_LocalPosition: {x: -0.000000004989228, y: 0, z: 0}
-  m_LocalScale: {x: 0.012999998, y: 0.010000001, z: 0.0100000035}
+  m_LocalScale: {x: 1.2999997, y: 1, z: 1}
   m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 866224423}
@@ -2203,11 +2202,6 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1954966499}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
---- !u!4 &1990712670 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 1670256625, guid: f6336ac4ac8b4d34bc5072418cdc62a0, type: 3}
-  m_PrefabInstance: {fileID: 329018634}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
