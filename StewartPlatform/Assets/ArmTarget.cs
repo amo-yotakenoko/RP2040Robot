@@ -1,13 +1,29 @@
 using UnityEngine;
+using UnityEngine.XR;
 
 public class ArmTarget : MonoBehaviour
 {
-
-    [SerializeField] private Transform rightController;
+    private Transform rightController;
+    private InputDevice rightHandDevice;
 
     private void LateUpdate()
     {
+        if (rightController == null)
+        {
+            GameObject controllerObject = GameObject.Find("Right Controller");
+            if (controllerObject == null)
+                return;
+
+            rightController = controllerObject.transform;
+        }
+
         if (!rightController.gameObject.activeInHierarchy)
+            return;
+
+        if (!rightHandDevice.isValid)
+            rightHandDevice = InputDevices.GetDeviceAtXRNode(XRNode.RightHand);
+
+        if (!rightHandDevice.TryGetFeatureValue(CommonUsages.triggerButton, out bool pressed) || !pressed)
             return;
 
         transform.SetPositionAndRotation(rightController.position, rightController.rotation * Quaternion.Euler(90, 0, 0));
