@@ -104,7 +104,7 @@ public class SeriaSend : MonoBehaviour
             {
                 // 改行付きで送信（マイコン側がreadLine等で受信する場合に対応）
                 serialPort.WriteLine(message);
-                Debug.Log($"送信: {message}"); // デバッグしたい場合はコメントアウトを解除
+                // Debug.Log($"送信: {message}"); // デバッグしたい場合はコメントアウトを解除
             }
             catch (Exception e)
             {

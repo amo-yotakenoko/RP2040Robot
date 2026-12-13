@@ -13,6 +13,7 @@ public class HeadServo : MonoBehaviour
     float target_lod_length = 0.1f;
 
     public float[] angles;
+    public float[] bestDiffs;
 
 
 
@@ -76,6 +77,7 @@ public class HeadServo : MonoBehaviour
     void Update()
     {
         angles = new float[6];
+        bestDiffs = new float[6];
         int index = 0;
         foreach (var pair in hones.Zip(uppreholes, (h, u) => (h, u)))
         {
@@ -113,8 +115,10 @@ public class HeadServo : MonoBehaviour
 
             Vector3 honeTipFinal = hone.position + hone.forward * 0.0135f;
             Debug.DrawLine(honeTipFinal, hone.position, Color.yellow);
-            Debug.DrawLine(honeTipFinal, upperhole.position, solved || bestDiff < 0.1f ? Color.green : Color.red);
+            bool inRange = bestAngle > 0f && bestAngle < 180f;
+            Debug.DrawLine(honeTipFinal, upperhole.position, inRange && (solved || bestDiff < 0.1f) ? Color.green : Color.red);
             angles[index] = 180 - bestAngle;
+            bestDiffs[index] = bestDiff;
             index++;
         }
     }

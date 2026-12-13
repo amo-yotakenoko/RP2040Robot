@@ -5,6 +5,7 @@ public class ArmTarget : MonoBehaviour
 {
     private Transform rightController;
     private InputDevice rightHandDevice;
+    public Vector3 positionOffset;
 
     private void LateUpdate()
     {
@@ -26,6 +27,7 @@ public class ArmTarget : MonoBehaviour
         if (!rightHandDevice.TryGetFeatureValue(CommonUsages.triggerButton, out bool pressed) || !pressed)
             return;
 
-        transform.SetPositionAndRotation(rightController.position, rightController.rotation * Quaternion.Euler(90, 0, 0));
+
+        transform.SetPositionAndRotation(rightController.position + rightController.TransformDirection(positionOffset), rightController.rotation * Quaternion.Euler(90, 0, 0));
     }
 }
