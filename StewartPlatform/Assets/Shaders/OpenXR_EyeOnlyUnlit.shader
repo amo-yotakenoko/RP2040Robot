@@ -5,6 +5,15 @@ Shader "RP2040Robot/OpenXR/Eye Only Unlit"
         [Enum(Left, 0, Right, 1)] _VisibleEye ("Visible Eye", Float) = 0
         [MainTexture] _BaseMap ("Texture", 2D) = "white" {}
         [MainColor] _Color ("Color", Color) = (1, 1, 1, 1)
+
+        [Header(Draw Order)]
+        // Set material.renderQueue to (2000 + this value) from script so that
+        // overlapping copies can be drawn in a well-defined order.
+        _QueueOffset ("Render Queue Offset", Float) = 0
+        [Enum(UnityEngine.Rendering.CompareFunction)] _ZTest ("ZTest", Float) = 4
+        [Enum(Off, 0, On, 1)] _ZWrite ("ZWrite", Float) = 1
+        [Enum(UnityEngine.Rendering.CullMode)] _Cull ("Cull", Float) = 2
+        [IntRange] _StencilRef ("Stencil Ref", Range(0, 255)) = 1
     }
 
     SubShader
@@ -20,6 +29,21 @@ Shader "RP2040Robot/OpenXR/Eye Only Unlit"
         {
             Name "EyeOnlyUnlit"
             Tags { "LightMode" = "UniversalForward" }
+
+            ZTest [_ZTest]
+            ZWrite [_ZWrite]
+            Cull [_Cull]
+
+            // Same-shader meshes are drawn in priority order. Once a pixel has
+            // been written by a higher-priority (newer) mesh, the stencil test
+            // rejects all lower-priority meshes at that pixel. Depth still
+            // works normally against every other shader.
+            Stencil
+            {
+                Ref [_StencilRef]
+                Comp NotEqual
+                Pass Replace
+            }
 
             HLSLPROGRAM
             #pragma target 3.0
